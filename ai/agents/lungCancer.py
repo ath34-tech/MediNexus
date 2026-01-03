@@ -56,7 +56,7 @@ class LungCancerDiagnostics:
         return loaded_model.signatures["serve"]
 
     def _configure_llm(self):
-        api_key = os.environ.get("GEMINI_API_KEY","AIzaSyDwXLfyhOcR_dtBy-Jdx4nszGnZVCRmPLk")
+        api_key = os.environ.get("GEMINI_API_KEY")
         if not api_key:
             print("Warning: GEMINI_API_KEY not found in environment. LLM features will be disabled.")
             self.llm_model = None
