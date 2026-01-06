@@ -1,16 +1,13 @@
 const express = require("express");
 const passport = require("passport");
 const AiImagingResult = require("../models/AiImagingResult");
-const PatientProfile = require("../models/PatientProfile"); // ✅ ADD THIS
-
+const PatientProfile = require("../models/PatientProfile"); 
 const router = express.Router();
-
 router.post(
   "/imaging",
   passport.authenticate("jwt", { session: false }),
   async (req, res) => {
     try {
-      //console.log("REQ BODY:", req.body);
       const profile = await PatientProfile.findById(req.body.patientProfileId);
       console.log(profile);
 
