@@ -33,7 +33,6 @@ router.post(
         aiDecisionStatus:
           req.body.confidence >= 0.7 ? "ACCEPTED" : "REJECTED_LOW_CONFIDENCE",
       });
-
       res.status(201).json(result);
     } catch (err) {
       console.error("AI SAVE ERROR:", err); 
@@ -41,5 +40,4 @@ router.post(
     }
   }
 );
-
 module.exports = router;

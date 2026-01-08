@@ -6,6 +6,13 @@ const PatientProfileSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      unique: true, 
+    },
+
+    doctor: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Doctor",
+      required: true,
     },
 
     name: {
@@ -13,10 +20,12 @@ const PatientProfileSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+
     age: {
-      type: Number,   
+      type: Number,
       required: true,
     },
+
     gender: {
       type: String,
       enum: ["male", "female", "other"],
@@ -27,6 +36,7 @@ const PatientProfileSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+
     prescriptionUri: {
       type: String,
       required: true,
@@ -34,7 +44,7 @@ const PatientProfileSchema = new mongoose.Schema(
 
     reports: [
       {
-        type: String, 
+        type: String,
       },
     ],
   },

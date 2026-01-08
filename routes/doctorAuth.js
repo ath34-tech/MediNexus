@@ -31,12 +31,13 @@ router.post("/signup", async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "1d" }
     );
-
     res.status(201).json({
       message: "Doctor registered successfully",
       token,
     });
   } catch (err) {
+    console.error("Doctor signup error:", err);
+
     res.status(500).json({ message: "Server error" });
   }
 });
