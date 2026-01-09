@@ -1,0 +1,45 @@
+.auth {
+  max-width: 420px;
+  margin-top: 80px;
+  /* background: #0f172a; */
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 32px;
+    background-image:
+  
+    url("/hero-bg.png");
+}
+
+.auth h2 {
+  margin-bottom: 24px;
+}
+
+.auth input {
+  margin-bottom: 16px;
+}
+/* Page-level centering */
+.auth-page {
+  min-height: calc(100vh - 64px); /* minus navbar height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Login card */
+.auth {
+  width: 100%;
+  max-width: 420px;
+
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.auth h2 {
+  margin-bottom: 24px;
+}
+
+.auth input {
+  margin-bottom: 16px;
+}

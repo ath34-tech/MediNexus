@@ -1,0 +1,21 @@
+.landing {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.landing h1 {
+  font-size: 56px;
+  max-width: 800px;
+}
+
+.landing p {
+  font-size: 18px;
+  max-width: 600px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}

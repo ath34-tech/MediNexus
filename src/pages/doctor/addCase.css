@@ -1,0 +1,25 @@
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.upload-section {
+  margin-top: 20px;
+}
+
+.upload-section input[type="file"] {
+  margin-top: 8px;
+}
+
+.hint {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-top: 6px;
+}
