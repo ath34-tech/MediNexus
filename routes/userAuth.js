@@ -5,7 +5,6 @@ const User = require("../models/User");
 
 const router = express.Router();
 
-
 router.post("/signup", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -33,6 +32,10 @@ router.post("/signup", async (req, res) => {
     res.status(201).json({
       message: "User registered successfully",
       token,
+      user: {
+        id: user._id,
+        email: user.email,
+      },
     });
   } catch (err) {
     res.status(500).json({ message: "Server error" });
@@ -64,6 +67,10 @@ router.post("/login", async (req, res) => {
     res.json({
       message: "User login successful",
       token,
+      user: {
+        id: user._id,
+        email: user.email,
+      },
     });
   } catch (err) {
     res.status(500).json({ message: "Server error" });

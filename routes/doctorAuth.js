@@ -34,6 +34,10 @@ router.post("/signup", async (req, res) => {
     res.status(201).json({
       message: "Doctor registered successfully",
       token,
+      doctor: {
+        id: doctor._id,
+        email: doctor.email,
+      },
     });
   } catch (err) {
     console.error("Doctor signup error:", err);
@@ -66,6 +70,10 @@ router.post("/login", async (req, res) => {
     res.json({
       message: "Doctor login successful",
       token,
+      doctor: {
+        id: doctor._id,
+        email: doctor.email,
+      },
     });
   } catch (err) {
     res.status(500).json({ message: "Server error" });
