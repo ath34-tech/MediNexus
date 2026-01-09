@@ -10,7 +10,6 @@ router.post(
     try {
       const profile = await PatientProfile.findById(req.body.patientProfileId);
       console.log(profile);
-
       if (!profile) {
         return res.status(400).json({
           message: "Invalid patientProfileId",
