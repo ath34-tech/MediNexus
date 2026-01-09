@@ -20,6 +20,10 @@ app.use("/api/doctor", require("./routes/doctorAuth"));
 app.use("/api/user", require("./routes/userAuth"));
 app.use("/api/patient-profile", require("./routes/patientProfile"));
 app.use("/api/doctor", require("./routes/doctorPatients"));
+app.use("/api/", require("./routes/patientgetreports"));
+
+app.use("/api/patient", require("./routes/patientActualReport"));
+
 app.use("/api/user", require("./routes/userCases"));
 app.use("/api/ai", require("./routes/aiImaging"));
 app.use("/api/doctor", require("./routes/doctorReports"));

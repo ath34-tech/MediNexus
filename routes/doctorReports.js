@@ -10,10 +10,13 @@ router.post(
   async (req, res) => {
     try {
       const { patientId } = req.params;
-      const { reportUri } = req.body;
+      const { labReport, scanReport, aiReport, prescription } = req.body;
 
-      if (!reportUri) {
-        return res.status(400).json({ message: "reportUri is required" });
+      // At least one field required
+      if (!labReport && !scanReport && !aiReport && !prescription) {
+        return res.status(400).json({
+          message: "At least one report field is required",
+        });
       }
 
       const patient = await PatientProfile.findById(patientId);
@@ -22,22 +25,30 @@ router.post(
         return res.status(404).json({ message: "Patient not found" });
       }
 
+      // doctor ownership check
       if (patient.doctor.toString() !== req.user._id.toString()) {
         return res.status(403).json({ message: "Access denied" });
       }
 
-      patient.reports.push(reportUri);
+      patient.reports.push({
+        labReport,
+        scanReport,
+        aiReport,
+        prescription,
+      });
+
       await patient.save();
 
       res.status(200).json({
-        message: "Report uploaded successfully",
-        reports: patient.reports,
+        message: "Report added successfully",
+        report: patient.reports.at(-1), // latest report
       });
     } catch (err) {
       console.error(err);
-      res.status(500).json({ message: "Error uploading report" });
+      res.status(500).json({ message: "Error adding report" });
     }
   }
 );
+
 
 module.exports = router;

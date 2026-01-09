@@ -20,6 +20,7 @@ router.post(
 
       res.status(201).json(profile);
     } catch (err) {
+      console.log(err);
       res.status(500).json({ message: "Error creating patient profile" });
     }
   }

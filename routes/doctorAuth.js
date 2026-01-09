@@ -73,6 +73,7 @@ router.post("/login", async (req, res) => {
       doctor: {
         id: doctor._id,
         email: doctor.email,
+        licenseNumber: doctor.licenseNumber,
       },
     });
   } catch (err) {

@@ -6,12 +6,11 @@ const PatientProfileSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
-      unique: true, 
     },
 
     doctor: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Doctor",
+      ref: "User",
       required: true,
     },
 
@@ -45,10 +44,14 @@ const PatientProfileSchema = new mongoose.Schema(
     reports: [
       {
         type: String,
+        required: true,
       },
     ],
+    
+    
   },
   { timestamps: true }
 );
+PatientProfileSchema.index({ doctor: 1, user: 1 }, { unique: true });
 
 module.exports = mongoose.model("PatientProfile", PatientProfileSchema);
